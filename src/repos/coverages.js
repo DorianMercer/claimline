@@ -1,0 +1,19 @@
+'use strict';
+
+// Repository for `coverages`.
+function create(store, data) {
+  return store.insert('coverages', {
+    org_id: data.org_id,
+    code: data.code,
+    name: data.name,
+    per_occurrence_limit_cents: data.per_occurrence_limit_cents,
+    deductible_cents: data.deductible_cents,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('coverages', id);
+}
+
+module.exports = { create, get };
