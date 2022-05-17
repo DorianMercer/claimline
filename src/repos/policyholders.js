@@ -16,4 +16,8 @@ function get(store, id) {
   return store.get('policyholders', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('policyholders');
+}
+
+module.exports = { create, get, list };
