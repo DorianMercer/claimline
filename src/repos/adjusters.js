@@ -16,4 +16,8 @@ function get(store, id) {
   return store.get('adjusters', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('adjusters');
+}
+
+module.exports = { create, get, list };
