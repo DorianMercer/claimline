@@ -21,4 +21,8 @@ function bySlug(store, slug) {
   return store.findOne('organizations', (o) => o.slug === slug);
 }
 
-module.exports = { create, get, list, bySlug };
+function update(store, id, patch) {
+  return store.update('organizations', id, patch);
+}
+
+module.exports = { create, get, list, bySlug, update };
