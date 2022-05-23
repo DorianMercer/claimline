@@ -24,4 +24,8 @@ function byOrg(store, orgId) {
   return store.find('coverages', (c) => c.org_id === orgId);
 }
 
-module.exports = { create, get, list, byOrg };
+function byCode(store, code) {
+  return store.findOne('coverages', (c) => c.code === code);
+}
+
+module.exports = { create, get, list, byOrg, byCode };
