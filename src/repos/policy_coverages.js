@@ -15,4 +15,8 @@ function get(store, id) {
   return store.get('policy_coverages', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('policy_coverages');
+}
+
+module.exports = { create, get, list };
