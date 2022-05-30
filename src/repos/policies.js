@@ -1,0 +1,21 @@
+'use strict';
+
+// Repository for `policies`.
+function create(store, data) {
+  return store.insert('policies', {
+    org_id: data.org_id,
+    policyholder_id: data.policyholder_id,
+    policy_number: data.policy_number,
+    annual_premium_cents: data.annual_premium_cents,
+    effective_date: data.effective_date,
+    expiration_date: data.expiration_date,
+    status: data.status,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('policies', id);
+}
+
+module.exports = { create, get };
