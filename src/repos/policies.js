@@ -22,4 +22,8 @@ function list(store) {
   return store.all('policies');
 }
 
-module.exports = { create, get, list };
+function byOrg(store, orgId) {
+  return store.find('policies', (p) => p.org_id === orgId);
+}
+
+module.exports = { create, get, list, byOrg };
