@@ -20,4 +20,8 @@ function get(store, id) {
   return store.get('claims', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('claims');
+}
+
+module.exports = { create, get, list };
