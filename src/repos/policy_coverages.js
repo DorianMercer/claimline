@@ -19,4 +19,8 @@ function list(store) {
   return store.all('policy_coverages');
 }
 
-module.exports = { create, get, list };
+function byPolicy(store, policyId) {
+  return store.find('policy_coverages', (c) => c.policy_id === policyId);
+}
+
+module.exports = { create, get, list, byPolicy };
