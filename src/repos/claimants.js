@@ -15,4 +15,8 @@ function get(store, id) {
   return store.get('claimants', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('claimants');
+}
+
+module.exports = { create, get, list };
