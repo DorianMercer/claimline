@@ -28,4 +28,8 @@ function byOrg(store, orgId) {
   return store.find('claims', (c) => c.org_id === orgId);
 }
 
-module.exports = { create, get, list, byOrg };
+function byPolicy(store, policyId) {
+  return store.find('claims', (c) => c.policy_id === policyId);
+}
+
+module.exports = { create, get, list, byOrg, byPolicy };
