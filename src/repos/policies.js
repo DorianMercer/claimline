@@ -30,4 +30,8 @@ function byPolicyholder(store, policyholderId) {
   return store.find('policies', (p) => p.policyholder_id === policyholderId);
 }
 
-module.exports = { create, get, list, byOrg, byPolicyholder };
+function byNumber(store, number) {
+  return store.findOne('policies', (p) => p.policy_number === number);
+}
+
+module.exports = { create, get, list, byOrg, byPolicyholder, byNumber };
