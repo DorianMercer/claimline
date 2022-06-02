@@ -32,4 +32,8 @@ function byPolicy(store, policyId) {
   return store.find('claims', (c) => c.policy_id === policyId);
 }
 
-module.exports = { create, get, list, byOrg, byPolicy };
+function byAdjuster(store, adjusterId) {
+  return store.find('claims', (c) => c.adjuster_id === adjusterId);
+}
+
+module.exports = { create, get, list, byOrg, byPolicy, byAdjuster };
