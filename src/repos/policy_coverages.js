@@ -27,4 +27,8 @@ function update(store, id, patch) {
   return store.update('policy_coverages', id, patch);
 }
 
-module.exports = { create, get, list, byPolicy, update };
+function remove(store, id) {
+  return store.remove('policy_coverages', id);
+}
+
+module.exports = { create, get, list, byPolicy, update, remove };
