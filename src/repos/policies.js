@@ -34,4 +34,8 @@ function byNumber(store, number) {
   return store.findOne('policies', (p) => p.policy_number === number);
 }
 
-module.exports = { create, get, list, byOrg, byPolicyholder, byNumber };
+function update(store, id, patch) {
+  return store.update('policies', id, patch);
+}
+
+module.exports = { create, get, list, byOrg, byPolicyholder, byNumber, update };
