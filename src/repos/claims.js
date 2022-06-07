@@ -36,4 +36,8 @@ function byAdjuster(store, adjusterId) {
   return store.find('claims', (c) => c.adjuster_id === adjusterId);
 }
 
-module.exports = { create, get, list, byOrg, byPolicy, byAdjuster };
+function open(store, orgId) {
+  return store.find('claims', (c) => c.org_id === orgId && c.status !== 'closed');
+}
+
+module.exports = { create, get, list, byOrg, byPolicy, byAdjuster, open };
