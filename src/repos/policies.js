@@ -38,4 +38,8 @@ function update(store, id, patch) {
   return store.update('policies', id, patch);
 }
 
-module.exports = { create, get, list, byOrg, byPolicyholder, byNumber, update };
+function remove(store, id) {
+  return store.remove('policies', id);
+}
+
+module.exports = { create, get, list, byOrg, byPolicyholder, byNumber, update, remove };
