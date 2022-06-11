@@ -44,4 +44,8 @@ function update(store, id, patch) {
   return store.update('claims', id, patch);
 }
 
-module.exports = { create, get, list, byOrg, byPolicy, byAdjuster, open, update };
+function remove(store, id) {
+  return store.remove('claims', id);
+}
+
+module.exports = { create, get, list, byOrg, byPolicy, byAdjuster, open, update, remove };
