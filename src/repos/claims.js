@@ -20,4 +20,32 @@ function get(store, id) {
   return store.get('claims', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('claims');
+}
+
+function byOrg(store, orgId) {
+  return store.find('claims', (c) => c.org_id === orgId);
+}
+
+function byPolicy(store, policyId) {
+  return store.find('claims', (c) => c.policy_id === policyId);
+}
+
+function byAdjuster(store, adjusterId) {
+  return store.find('claims', (c) => c.adjuster_id === adjusterId);
+}
+
+function open(store, orgId) {
+  return store.find('claims', (c) => c.org_id === orgId && c.status !== 'closed');
+}
+
+function update(store, id, patch) {
+  return store.update('claims', id, patch);
+}
+
+function remove(store, id) {
+  return store.remove('claims', id);
+}
+
+module.exports = { create, get, list, byOrg, byPolicy, byAdjuster, open, update, remove };
