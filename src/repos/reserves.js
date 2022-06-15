@@ -1,0 +1,19 @@
+'use strict';
+
+// Repository for `reserves`.
+function create(store, data) {
+  return store.insert('reserves', {
+    claim_id: data.claim_id,
+    coverage_id: data.coverage_id,
+    kind: data.kind,
+    amount_cents: data.amount_cents,
+    set_at: data.set_at,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('reserves', id);
+}
+
+module.exports = { create, get };
