@@ -20,4 +20,8 @@ function list(store) {
   return store.all('reserves');
 }
 
-module.exports = { create, get, list };
+function byClaim(store, claimId) {
+  return store.find('reserves', (r) => r.claim_id === claimId);
+}
+
+module.exports = { create, get, list, byClaim };
