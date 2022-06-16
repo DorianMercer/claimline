@@ -25,4 +25,8 @@ function byClaim(store, claimId) {
   return store.find('claim_lines', (l) => l.claim_id === claimId);
 }
 
-module.exports = { create, get, list, byClaim };
+function byCoverage(store, coverageId) {
+  return store.find('claim_lines', (l) => l.coverage_id === coverageId);
+}
+
+module.exports = { create, get, list, byClaim, byCoverage };
