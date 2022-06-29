@@ -1,0 +1,18 @@
+'use strict';
+
+// Repository for `documents`.
+function create(store, data) {
+  return store.insert('documents', {
+    claim_id: data.claim_id,
+    name: data.name,
+    kind: data.kind,
+    bytes: data.bytes,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('documents', id);
+}
+
+module.exports = { create, get };
