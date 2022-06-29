@@ -21,4 +21,8 @@ function list(store) {
   return store.all('payments');
 }
 
-module.exports = { create, get, list };
+function byClaim(store, claimId) {
+  return store.find('payments', (p) => p.claim_id === claimId);
+}
+
+module.exports = { create, get, list, byClaim };
