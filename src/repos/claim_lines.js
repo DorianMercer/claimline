@@ -33,4 +33,8 @@ function update(store, id, patch) {
   return store.update('claim_lines', id, patch);
 }
 
-module.exports = { create, get, list, byClaim, byCoverage, update };
+function remove(store, id) {
+  return store.remove('claim_lines', id);
+}
+
+module.exports = { create, get, list, byClaim, byCoverage, update, remove };
