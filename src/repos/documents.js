@@ -19,4 +19,8 @@ function list(store) {
   return store.all('documents');
 }
 
-module.exports = { create, get, list };
+function byClaim(store, claimId) {
+  return store.find('documents', (d) => d.claim_id === claimId);
+}
+
+module.exports = { create, get, list, byClaim };
