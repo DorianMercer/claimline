@@ -1,0 +1,7 @@
+CREATE TABLE documents (
+  id BIGSERIAL PRIMARY KEY,
+  claim_id BIGINT NOT NULL REFERENCES claims(id),
+  name TEXT NOT NULL,
+  kind TEXT NOT NULL DEFAULT 'photo',
+  bytes INT NOT NULL DEFAULT 0
+);
