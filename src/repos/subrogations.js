@@ -16,4 +16,8 @@ function get(store, id) {
   return store.get('subrogations', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('subrogations');
+}
+
+module.exports = { create, get, list };
