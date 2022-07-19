@@ -24,4 +24,8 @@ function byClaim(store, claimId) {
   return store.find('subrogations', (s) => s.claim_id === claimId);
 }
 
-module.exports = { create, get, list, byClaim };
+function update(store, id, patch) {
+  return store.update('subrogations', id, patch);
+}
+
+module.exports = { create, get, list, byClaim, update };
