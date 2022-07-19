@@ -27,4 +27,8 @@ function update(store, id, patch) {
   return store.update('notes', id, patch);
 }
 
-module.exports = { create, get, list, byClaim, update };
+function remove(store, id) {
+  return store.remove('notes', id);
+}
+
+module.exports = { create, get, list, byClaim, update, remove };
