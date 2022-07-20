@@ -1,0 +1,7 @@
+CREATE TABLE notes (
+  id BIGSERIAL PRIMARY KEY,
+  claim_id BIGINT NOT NULL REFERENCES claims(id),
+  author TEXT NOT NULL,
+  body TEXT NOT NULL,
+  at TIMESTAMPTZ
+);
